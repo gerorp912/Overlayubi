@@ -1,0 +1,104 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:transparent; overflow:hidden; font-family:'Arial Bold',sans-serif; }
+
+.overlay { position:relative; width:100vw; height:100vh; }
+
+/* Fondo gradiente celeste */
+.bg {
+  position:absolute; inset:0; z-index:1;
+  background: linear-gradient(135deg, #001f3f 0%, #0074d9 40%, #7fdbff 100%);
+  background-size: 200% 200%;
+  animation: bgGradient 18s ease infinite;
+}
+@keyframes bgGradient { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+/* Barra superior MÁS ARRIBA */
+.topbar {
+  position:relative; z-index:10;
+  padding:0.8vw 4.5vw; /* aún más arriba */
+  background: linear-gradient(90deg, #003366, #0055aa, #003366);
+  background-size: 300% 100%;
+  animation: gradient 12s ease infinite;
+  border-bottom: 0.35vw solid #ffffff;
+}
+@keyframes gradient { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+
+.container {
+  max-width:1920px; margin:0 auto;
+  display:flex; align-items:center; gap:4vw;
+}
+
+/* LOGO ANIMADO + GLOW + BORDE GRADIENTE ANIMADO */
+.logo-area { position:relative; z-index:3; }
+.logo-wrapper {
+  position:relative;
+  width:28vw; max-width:460px; min-width:300px;
+  padding:10px; /* espacio para el borde */
+  animation: logoFloat 12s ease-in-out infinite;
+}
+.logo-single { width:100%; display:block; }
+
+/* Borde gradiente animado (celeste a blanco) */
+.logo-border {
+  position:absolute;
+  inset:0;
+  border-radius:12px;
+  padding:4px;
+  background: linear-gradient(45deg, #ffffff, #7fdbff, #00d1ff, #ffffff);
+  background-size: 400% 400%;
+  animation: borderGradient 10s ease infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events:none;
+  z-index:1;
+}
+@keyframes borderGradient { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+/* Glow sutil en bordes */
+.logo-glow {
+  position:absolute;
+  inset:-15px;
+  background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 60%);
+  border-radius:12px;
+  animation: glowPulse 8s ease-in-out infinite;
+  pointer-events:none;
+  z-index:2;
+}
+@keyframes glowPulse { 0%,100%{opacity:0.4} 50%{opacity:0.7} }
+
+/* Brillo que pasa */
+.logo-shine {
+  position:absolute;
+  top:-100%; left:-100%;
+  width:100%; height:200%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent);
+  animation: shine 8s linear infinite;
+  pointer-events:none;
+  z-index:3;
+}
+@keyframes logoFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+@keyframes shine { 0%{transform:translateX(-200%) translateY(-50%) rotate(30deg)} 100%{transform:translateX(200%) translateY(-50%) rotate(30deg)} }
+
+/* REDES */
+.socials {
+  display:flex; gap:5.5vw; color:#ffffff; margin-left:-2vw;
+}
+.social { text-align:center; display:flex; flex-direction:column; align-items:center; }
+.social img { width:8.8vw; max-width:115px; min-width:70px; margin-bottom:0.9vw; }
+.social.yt img { width:9.8vw; max-width:130px; }
+.name { font-size:clamp(14px,1.55vw,24px); letter-spacing:0.18em; opacity:0.9; margin-bottom:0.2vw; }
+.user { font-size:clamp(19px,2.4vw,36px); letter-spacing:0.06em; }
+
+/* Hover */
+.social:hover img { transform:scale(1.12); transition:0.3s; }
+.social:hover .user { color:#7fdbff; transition:0.3s; }
+
+/* LÍNEA BLANCA */
+.line { height:0.45vw; min-height:5px; background:#ffffff; }
+
+/* Fade in */
+.topbar,.line { opacity:0; animation:fade 1.8s forwards; }
+.topbar { animation-delay:0.4s; }
+.line { animation-delay:1s; }
+@keyframes fade { to{opacity:1} }
